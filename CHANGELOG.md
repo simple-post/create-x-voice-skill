@@ -4,6 +4,12 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-07-09
+
+### Changed
+
+- Updated GitHub Actions to their current Node 24-based major versions.
+
 ## [0.1.0] - 2026-07-09
 
 ### Added
@@ -16,5 +22,6 @@ All notable changes to this project are documented here. Versions follow [Semant
 - Codex plugin and Git-backed marketplace metadata.
 - Automated tests, validation, deterministic release packaging, and GitHub release workflow.
 
-[Unreleased]: https://github.com/simple-post/create-x-voice-skill/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/simple-post/create-x-voice-skill/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/simple-post/create-x-voice-skill/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/simple-post/create-x-voice-skill/releases/tag/v0.1.0

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import subprocess
 import sys
 import tempfile
@@ -11,22 +12,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGER = ROOT / "scripts" / "package_release.py"
+MANIFEST = ROOT / "plugins" / "create-x-voice-skill" / ".codex-plugin" / "plugin.json"
 
 
 class PackagingTest(unittest.TestCase):
     def test_release_archives_have_expected_boundaries(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "dist"
+            version = json.loads(MANIFEST.read_text(encoding="utf-8"))["version"]
             result = subprocess.run(
-                [sys.executable, str(PACKAGER), "--version", "0.1.0", "--output", str(output)],
+                [sys.executable, str(PACKAGER), "--version", version, "--output", str(output)],
                 capture_output=True,
                 text=True,
                 check=False,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
 
-            portable = output / "create-x-voice-skill-0.1.0.zip"
-            codex = output / "create-x-voice-skill-codex-plugin-0.1.0.zip"
+            portable = output / f"create-x-voice-skill-{version}.zip"
+            codex = output / f"create-x-voice-skill-codex-plugin-{version}.zip"
             self.assertTrue(portable.is_file())
             self.assertTrue(codex.is_file())
             self.assertTrue((output / "SHA256SUMS").is_file())
@@ -51,7 +54,7 @@ class PackagingTest(unittest.TestCase):
                 )
 
             second = subprocess.run(
-                [sys.executable, str(PACKAGER), "--version", "0.1.0", "--output", str(output)],
+                [sys.executable, str(PACKAGER), "--version", version, "--output", str(output)],
                 capture_output=True,
                 text=True,
                 check=False,
