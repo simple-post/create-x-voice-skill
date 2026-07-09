@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Versions follow [Semant
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-07-10
+
+### Changed
+
+- Promoted the project to its first stable release.
+- Removed the archive checksum verification command from the README.
+
 ## [0.1.1] - 2026-07-09
 
 ### Changed
@@ -22,6 +29,7 @@ All notable changes to this project are documented here. Versions follow [Semant
 - Codex plugin and Git-backed marketplace metadata.
 - Automated tests, validation, deterministic release packaging, and GitHub release workflow.
 
-[Unreleased]: https://github.com/simple-post/create-x-voice-skill/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/simple-post/create-x-voice-skill/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/simple-post/create-x-voice-skill/compare/v0.1.1...v1.0.0
 [0.1.1]: https://github.com/simple-post/create-x-voice-skill/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/simple-post/create-x-voice-skill/releases/tag/v0.1.0
