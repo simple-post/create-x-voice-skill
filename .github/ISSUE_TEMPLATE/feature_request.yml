@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a portable workflow or archive-format improvement
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - Portable Agent Skill
+        - Archive extraction
+        - Claude adapter
+        - Codex adapter
+        - Other platform adapter
+    validations:
+      required: true

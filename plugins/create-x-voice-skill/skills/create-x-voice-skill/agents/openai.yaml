@@ -1,0 +1,5 @@
+# Codex-only UI metadata. Non-Codex agents may ignore or remove this file.
+interface:
+  display_name: "Create X Voice Skill"
+  short_description: "Turn X archives into personal voice skills"
+  default_prompt: "Use $create-x-voice-skill to turn my X archive into a reusable personal writing skill."
