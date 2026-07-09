@@ -39,12 +39,6 @@ The [Releases page](https://github.com/simple-post/create-x-voice-skill/releases
 
 Checksums are published in `SHA256SUMS` with every release.
 
-Verify downloaded archives from the same directory:
-
-```bash
-shasum -a 256 -c SHA256SUMS
-```
-
 ### Claude.ai
 
 1. Download the portable ZIP from the latest release.
