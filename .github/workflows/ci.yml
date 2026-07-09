@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate repository
+        run: python scripts/validate_repo.py
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Install pinned Agent Skills validator
+        run: python -m pip install "git+https://github.com/agentskills/agentskills.git@0c0c5673846d0a1c983d910b189e329ef3ab8f2a#subdirectory=skills-ref"
+      - name: Validate portable Agent Skill
+        run: skills-ref validate plugins/create-x-voice-skill/skills/create-x-voice-skill
+      - name: Build release archives
+        run: python scripts/package_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-candidates
+          path: dist/

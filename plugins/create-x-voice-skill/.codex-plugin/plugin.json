@@ -1,0 +1,38 @@
+{
+  "name": "create-x-voice-skill",
+  "version": "0.1.0",
+  "description": "Turn an X data archive into a portable personal writing-voice skill.",
+  "author": {
+    "name": "Simple Post",
+    "url": "https://github.com/simple-post"
+  },
+  "homepage": "https://github.com/simple-post/create-x-voice-skill",
+  "repository": "https://github.com/simple-post/create-x-voice-skill",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "writing-style",
+    "x",
+    "twitter",
+    "personalization"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Create X Voice Skill",
+    "shortDescription": "Build a voice skill from your X archive",
+    "longDescription": "Analyze authored X posts, replies, quotes, and threads, then create a privacy-conscious portable skill for writing in that person's voice.",
+    "developerName": "Simple Post",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/simple-post/create-x-voice-skill",
+    "privacyPolicyURL": "https://github.com/simple-post/create-x-voice-skill/blob/main/PRIVACY.md",
+    "defaultPrompt": [
+      "Create a personal writing-voice skill from my X archive.",
+      "Update my voice skill using a newer X archive.",
+      "Analyze my recent X posts and build a portable voice profile."
+    ]
+  }
+}
