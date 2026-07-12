@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/simple-post/create-x-voice-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/simple-post/create-x-voice-skill/actions/workflows/ci.yml)
 [![GitHub release](https://img.shields.io/github/v/release/simple-post/create-x-voice-skill)](https://github.com/simple-post/create-x-voice-skill/releases)
+[![skills.sh](https://skills.sh/b/simple-post/create-x-voice-skill)](https://skills.sh/simple-post/create-x-voice-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Create X Voice Skill is a portable [Agent Skill](https://agentskills.io/specification) that turns an X (formerly Twitter) data archive into a reusable personal writing-voice skill.
@@ -32,7 +33,31 @@ The archive is still processed inside whichever agent product you choose. Review
 
 ## Installation
 
-The [Releases page](https://github.com/simple-post/create-x-voice-skill/releases/latest) contains two packages:
+### Recommended: Skills CLI
+
+Install the skill globally with the open-source [Skills CLI](https://skills.sh/docs/cli). It detects supported agents such as Claude Code, Codex, Cursor, and others, then installs the skill in the appropriate user-level location:
+
+```bash
+npx skills add simple-post/create-x-voice-skill --global
+```
+
+This requires Node.js 18 or newer. Start a new agent session or task after installation.
+
+To install the skill only in the current project, omit `--global`:
+
+```bash
+npx skills add simple-post/create-x-voice-skill
+```
+
+To update a global installation later:
+
+```bash
+npx skills update create-x-voice-skill --global
+```
+
+### Manual release packages
+
+The [Releases page](https://github.com/simple-post/create-x-voice-skill/releases/latest) contains two packages for clients that do not use the Skills CLI:
 
 - `create-x-voice-skill-<version>.zip`: portable Agent Skill for Claude and other compatible clients.
 - `create-x-voice-skill-codex-plugin-<version>.zip`: standalone Codex plugin archive.
@@ -58,9 +83,9 @@ Download and extract the portable release into your personal skills directory:
 
 For a project-only installation, place it under the project's `.claude/skills/` directory instead. Start a new Claude Code session after installation.
 
-### Codex
+### Codex plugin marketplace
 
-Add this repository as a plugin marketplace, then install the plugin:
+As an alternative to the Skills CLI, install the full Codex plugin through its marketplace:
 
 ```bash
 codex plugin marketplace add simple-post/create-x-voice-skill
@@ -71,7 +96,7 @@ Start a new Codex task after installation. The repository follows OpenAI's [plug
 
 ### Other Agent Skills clients
 
-Download the portable release and install the `create-x-voice-skill` folder using the client's Agent Skills discovery mechanism. The portable package contains only the standard `SKILL.md`, `references/`, `scripts/`, and license files.
+Prefer the Skills CLI when it supports your client. Otherwise, download the portable release and install the `create-x-voice-skill` folder using the client's Agent Skills discovery mechanism. The portable package contains only the standard `SKILL.md`, `references/`, `scripts/`, and license files.
 
 ## Usage
 

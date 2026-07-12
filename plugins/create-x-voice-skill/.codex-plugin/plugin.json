@@ -1,6 +1,6 @@
 {
   "name": "create-x-voice-skill",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn an X data archive into a portable personal writing-voice skill.",
   "author": {
     "name": "Simple Post",
